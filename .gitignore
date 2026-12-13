@@ -1,0 +1,7 @@
+pkg/
+check_run/
+dl/
+drafts/
+PROMPT.md
+__pycache__/
+.cache/

@@ -1,0 +1,36 @@
+{
+ "linear_all": {
+  "intercept_milli": 304,
+  "stat_error_milli": 34
+ },
+ "quadratic_all": {
+  "intercept_milli": 171,
+  "stat_error_milli": 80
+ },
+ "linear_omissions": [
+  {
+   "omit": 8,
+   "intercept_milli": 239,
+   "stat_error_milli": 47,
+   "shift_milli": -65
+  },
+  {
+   "omit": 10,
+   "intercept_milli": 302,
+   "stat_error_milli": 34,
+   "shift_milli": -2
+  },
+  {
+   "omit": 12,
+   "intercept_milli": 301,
+   "stat_error_milli": 36,
+   "shift_milli": -3
+  },
+  {
+   "omit": 16,
+   "intercept_milli": 369,
+   "stat_error_milli": 59,
+   "shift_milli": 65
+  }
+ ]
+}

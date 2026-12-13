@@ -1,0 +1,1 @@
+{"valid": true, "level": "A", "milestone": "L3", "score": 4, "objective": 4, "improves_record": true, "message": "Verified the Table III reproduction and 4 single-pair linear deletions."}

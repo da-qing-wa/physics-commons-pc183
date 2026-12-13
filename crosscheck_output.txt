@@ -1,0 +1,6 @@
+linear_all     b0=0.304261278 se=0.033534644 chi2/dof=1.981
+quadratic_all  b0=0.170845839 se=0.080094070 chi2/dof=0.598   (Chiu Table III: 0.171(80), 0.773)
+omit  8        b0=0.239277736 se=0.047037455 shift=-0.064983543 chi2/dof=0.081   (Chiu Table III: 0.239(47), 0.285)
+omit 10        b0=0.302222358 se=0.033552935 shift=-0.002038920 chi2/dof=0.575
+omit 12        b0=0.301381453 se=0.036322370 shift=-0.002879825 chi2/dof=3.920
+omit 16        b0=0.369029168 se=0.059469536 shift=+0.064767890 chi2/dof=2.223

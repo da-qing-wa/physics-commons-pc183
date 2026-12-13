@@ -1,0 +1,18 @@
+ln4 enclosure width: 1.2528695742935882e-40
+rows (N, x, d, s2):
+  N= 8 x=1/64 d=87/100 s2=1/400
+  N=10 x=1/100 d=81/100 s2=1/500
+  N=12 x=1/144 d=13/20 s2=9/5000
+  N=16 x=1/256 d=13/25 s2=13/10000
+linear_all                   N=[8, 10, 12, 16] deg=1: b0 = 0.304261278  se = 0.033534644  -> (304, 34) milli; tie margins 0.2387, 0.0346
+quadratic_all                N=[8, 10, 12, 16] deg=2: b0 = 0.170845839  se = 0.080094070  -> (171, 80) milli; tie margins 0.3458, 0.4059
+linear_omit_8                N=[10, 12, 16] deg=1: b0 = 0.239277736  se = 0.047037455  -> (239, 47) milli; tie margins 0.2223, 0.4625
+                             shift = -0.064983543 -> -65 milli; tie margin 0.4835
+linear_omit_10               N=[8, 12, 16] deg=1: b0 = 0.302222358  se = 0.033552935  -> (302, 34) milli; tie margins 0.2776, 0.0529
+                             shift = -0.002038920 -> -2 milli; tie margin 0.4611
+linear_omit_12               N=[8, 10, 16] deg=1: b0 = 0.301381453  se = 0.036322370  -> (301, 36) milli; tie margins 0.1185, 0.1776
+                             shift = -0.002879825 -> -3 milli; tie margin 0.3798
+linear_omit_16               N=[8, 10, 12] deg=1: b0 = 0.369029168  se = 0.059469536  -> (369, 59) milli; tie margins 0.4708, 0.0305
+                             shift = +0.064767890 -> 65 milli; tie margin 0.2679
+wrote submission/fits.json
+{"linear_all": {"intercept_milli": 304, "stat_error_milli": 34}, "quadratic_all": {"intercept_milli": 171, "stat_error_milli": 80}, "linear_omissions": [{"omit": 8, "intercept_milli": 239, "stat_error_milli": 47, "shift_milli": -65}, {"omit": 10, "intercept_milli": 302, "stat_error_milli": 34, "shift_milli": -2}, {"omit": 12, "intercept_milli": 301, "stat_error_milli": 36, "shift_milli": -3}, {"omit": 16, "intercept_milli": 369, "stat_error_milli": 59, "shift_milli": 65}]}
