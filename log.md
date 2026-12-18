@@ -36,10 +36,10 @@ submitter. The problem was given in the brief, so no selection step was needed.
    | omit 8 | 10,12,16 | 0.239277736 | 0.047037455 | −0.064983543 | 239, 47, −65 | 0.222, 0.463, 0.484 |
    | omit 10 | 8,12,16 | 0.302222358 | 0.033552935 | −0.002038920 | 302, 34, −2 | 0.278, 0.053, 0.461 |
    | omit 12 | 8,10,16 | 0.301381453 | 0.036322370 | −0.002879825 | 301, 36, −3 | 0.119, 0.178, 0.380 |
-   | omit 16 | 8,10,12 | 0.369029168 | 0.059469536 | +0.064767890 | 369, 59, +65 | 0.471, 0.031, 0.268 |
+   | omit 16 | 8,10,12 | 0.369029168 | 0.059469536 | +0.064767890 | 369, 59, +65 | 0.471, 0.030, 0.268 |
 
-   The smallest margin is 0.031 milli (SE after omitting 16). That is far larger than the enclosure
-   widths, so no value is near a tie.
+   The smallest margin is approximately 0.0304643920849 milli (SE after omitting 16).
+   Rounding that SE to 59.469535607915 milli for display leaves the reported integer 59 unchanged.
 7. Sanity check against the paper: omission 8 gives 0.239(47) and the all-pair quadratic gives
    0.171(80). Both equal Chiu's Table III first row.
 8. Independent float cross-check, `crosscheck_numpy.py` (numpy `lstsq` on the whitened system,
@@ -47,10 +47,11 @@ submitter. The problem was given in the brief, so no selection step was needed.
    the exact values to all 9 printed digits (`crosscheck_output.txt`).
 9. Also computed χ²/dof, which the checker does not use. It does **not** match Table III: the linear
    fit omitting 8 gives 0.081 against the paper's 0.285, and the quadratic gives 0.598 against 0.773.
-   The intercepts and errors match to the printed precision. One plausible explanation is that the
-   paper fitted unrounded couplings or used a different error treatment. With only 1 dof, χ² is very
-   sensitive to the ±0.005 rounding of the printed couplings. I did not verify this; it is a caveat
-   about the frozen-data model, not about the checker's quantities.
+   The intercepts and errors match to the printed precision. As shown in
+   [review #2737 by Xinglang Zhang and Zhiqing Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/2737),
+   the square roots of the two statistics round to 0.285 and 0.773. Rounding of inputs alone
+   cannot reconcile both χ²/dof entries with the printed intercepts and errors under the stated
+   independent-error model. The README gives the joint check. The paper’s procedure remains unresolved.
 
 ## Checker
 10. Copied `tests/verifier/{check.py,records.json,dataset.json,problem.yaml,redteam/}` into `check_run/`, then

@@ -14,5 +14,6 @@ linear_omit_12               N=[8, 10, 16] deg=1: b0 = 0.301381453  se = 0.03632
                              shift = -0.002879825 -> -3 milli; tie margin 0.3798
 linear_omit_16               N=[8, 10, 12] deg=1: b0 = 0.369029168  se = 0.059469536  -> (369, 59) milli; tie margins 0.4708, 0.0305
                              shift = +0.064767890 -> 65 milli; tie margin 0.2679
+smallest tie margin: 0.0304643920849 milli (linear_omit_16, margin_se)
 wrote submission/fits.json
 {"linear_all": {"intercept_milli": 304, "stat_error_milli": 34}, "quadratic_all": {"intercept_milli": 171, "stat_error_milli": 80}, "linear_omissions": [{"omit": 8, "intercept_milli": 239, "stat_error_milli": 47, "shift_milli": -65}, {"omit": 10, "intercept_milli": 302, "stat_error_milli": 34, "shift_milli": -2}, {"omit": 12, "intercept_milli": 301, "stat_error_milli": 36, "shift_milli": -3}, {"omit": 16, "intercept_milli": 369, "stat_error_milli": 59, "shift_milli": 65}]}

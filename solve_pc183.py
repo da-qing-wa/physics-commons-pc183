@@ -132,6 +132,9 @@ def main(dataset_path, out_path):
         details[f"linear_omit_{drop}"].update(shift=float(slo), margin_shift=float(sm))
         om.append({"omit": drop, "intercept_milli": c, "stat_error_milli": e, "shift_milli": s})
     report["linear_omissions"] = om
+    margin, label, field = min((v, label, k) for label, fit_data in details.items()
+                               for k, v in fit_data.items() if k.startswith("margin_"))
+    print(f"smallest tie margin: {margin:.13f} milli ({label}, {field})")
 
     with open(out_path, "w") as f:
         json.dump(report, f, indent=1)

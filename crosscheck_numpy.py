@@ -29,13 +29,19 @@ def fit(mask, deg):
 
 
 allm = np.ones(len(N), bool)
-b_lin, se_lin, c2 = fit(allm, 1)
-print(f"linear_all     b0={b_lin:.9f} se={se_lin:.9f} chi2/dof={c2:.3f}")
+b_lin, se_lin, c2_lin = fit(allm, 1)
+print(f"linear_all     b0={b_lin:.9f} se={se_lin:.9f} chi2/dof={c2_lin:.9f}")
 b, se, c2 = fit(allm, 2)
-print(f"quadratic_all  b0={b:.9f} se={se:.9f} chi2/dof={c2:.3f}   (Chiu Table III: 0.171(80), 0.773)")
+print(f"quadratic_all  b0={b:.9f} se={se:.9f} chi2/dof={c2:.9f} sqrt(chi2/dof)={np.sqrt(c2):.6f}"
+      "   (Chiu Table III: 0.171(80), 0.773)")
 for i, n in enumerate(N):
     m = allm.copy()
     m[i] = False
     b, se, c2 = fit(m, 1)
-    note = "   (Chiu Table III: 0.239(47), 0.285)" if n == 8 else ""
-    print(f"omit {n:2d}        b0={b:.9f} se={se:.9f} shift={b - b_lin:+.9f} chi2/dof={c2:.3f}{note}")
+    # The covariance with the full linear intercept equals the full intercept variance.
+    z = (b - b_lin) / np.sqrt(se**2 - se_lin**2)
+    # Compare total chi-squares (two degrees of freedom before deletion, one after).
+    np.testing.assert_allclose(z**2, 2 * c2_lin - c2, rtol=1e-9)
+    note = f" sqrt(chi2/dof)={np.sqrt(c2):.6f}   (Chiu Table III: 0.239(47), 0.285)" if n == 8 else ""
+    print(f"omit {n:2d}        b0={b:.9f} se={se:.9f} shift={b - b_lin:+.9f} shift/SE_shift={z:+.3f}"
+          f" chi2/dof={c2:.9f}{note}")
